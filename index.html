@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Revenue Visualization</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #eef2f3, #dfe9f3);
+      min-height: 100vh;
+    }
+
+    /* Navbar */
+    nav {
+      background: #1e293b;
+      padding: 18px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .logo {
+      color: white;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #38bdf8;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 40px 0;
+      color: #1e293b;
+      font-size: 36px;
+    }
+
+    /* Main Container */
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      padding-bottom: 40px;
+    }
+
+    /* Card Styling */
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #334155;
+    }
+
+    /* Line Chart Full Width */
+    .full-width {
+      width: 100%;
+      margin-bottom: 30px;
+    }
+
+    /* Bar + Pie in Same Row */
+    .chart-row {
+      display: flex;
+      gap: 30px;
+    }
+
+    .half-width {
+      flex: 1;
+    }
+
+    canvas {
+      width: 100% !important;
+      height: 350px !important;
+    }
+
+    footer {
+      margin-top: 40px;
+      background: #1e293b;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* Mobile Responsive */
+    @media(max-width: 768px) {
+      nav {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .chart-row {
+        flex-direction: column;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">Revenue Dashboard</div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Reports</a></li>
+      <li><a href="#">Analytics</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <h1>Revenue Visualization Dashboard</h1>
+
+  <div class="container">
+
+    <!-- Full Width Line Chart -->
+    <div class="card full-width">
+      <h2>Line Chart</h2>
+      <canvas id="chart1"></canvas>
+    </div>
+
+    <!-- Bar + Pie in Same Row -->
+    <div class="chart-row">
+
+      <div class="card half-width">
+        <h2>Bar Chart</h2>
+        <canvas id="chart2"></canvas>
+      </div>
+
+      <div class="card half-width">
+        <h2>Pie Chart</h2>
+        <canvas id="chart3"></canvas>
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer>
+    © 2026 Revenue Dashboard | Designed Beautifully
+  </footer>
+
+  <script>
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
+
+    const revenue = [50000, 60000, 55000, 70000, 75000, 80000];
+    const expenses = [30000, 35000, 32000, 40000, 42000, 45000];
+    const profit = [20000, 25000, 23000, 30000, 33000, 35000];
+
+    // Line Chart
+    const ctx = document.getElementById("chart1");
+
+    new Chart(ctx, {
+      type: "line",
+      data: {
+        labels: months,
+        datasets: [
+          {
+            label: "Revenue",
+            data: revenue,
+            borderColor: "blue",
+            tension: 0.4
+          },
+          {
+            label: "Expense",
+            data: expenses,
+            borderColor: "red",
+            tension: 0.4
+          },
+          {
+            label: "Profit",
+            data: profit,
+            borderColor: "green",
+            tension: 0.4
+          }
+        ]
+      },
+      options:{
+        plugins:{
+          title:{
+            display:true,
+            text:"Revenue, Expense & Profit Over 6 Months",
+            font:{
+              size:18
+            }
+          },
+          legend:{
+            display:true,
+            position:"bottom"
+          }
+        }
+      }
+    });
+
+    // Bar Chart
+    const ctx2 = document.getElementById("chart2");
+
+    new Chart(ctx2, {
+      type: "bar",
+      data: {
+        labels: months,
+        datasets: [{
+          label: "Revenue",
+          data: revenue,
+          backgroundColor: [
+            "red",
+            "green",
+            "yellow",
+            "blue",
+            "cyan",
+            "pink"
+          ],
+          borderRadius: 10
+        }]
+      }
+    });
+
+    // Pie Chart
+    const ctx3 = document.getElementById("chart3");
+
+    new Chart(ctx3, {
+      type: "pie",
+      data: {
+        labels: [
+          "Reinvestment 45%",
+          "Salaries 40%",
+          "Miscellaneous 15%"
+        ],
+        datasets: [{
+          label: "Profit",
+          data: [45, 40, 15]
+        }]
+      }
+    });
+  </script>
+
+</body>
+</html>
